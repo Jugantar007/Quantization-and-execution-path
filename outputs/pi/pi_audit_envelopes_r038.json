@@ -1,0 +1,1959 @@
+{
+  "item": "audit",
+  "script": "scripts/pi/pi_audit_envelopes.py",
+  "run": 38,
+  "read_only": true,
+  "analysis_only": true,
+  "question": "one result file was found with git_sha null. Do other result files carry the same gap silently?",
+  "patterns": [
+    "outputs/**/*.json",
+    "artifacts/results/**/*.json"
+  ],
+  "environment_start": {
+    "timestamp": "2026-08-14T09:37:17",
+    "git_sha": "b94601b",
+    "git_dirty": false,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 944,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1819
+    },
+    "throttled": "0xe0000",
+    "temp_c": 53.6
+  },
+  "provenance": {
+    "git_sha": "b94601b",
+    "git_dirty": false,
+    "dirty_code_paths": [],
+    "dirty_other_paths": [],
+    "code_dirty": false,
+    "traceable": true,
+    "gate": "fatal on missing sha; warn on dirty code; ignore dirty prose",
+    "code_scope": {
+      "prefixes": [
+        "pi/",
+        "quant/"
+      ],
+      "files": [
+        "common.py",
+        "config.py",
+        "mcnemar_compare.py"
+      ]
+    }
+  },
+  "summary": {
+    "files_audited": 86,
+    "by_verdict": {
+      "FIELD-ABSENT": 19,
+      "NO-ENVELOPE": 10,
+      "NULL": 1,
+      "PRESENT": 56
+    },
+    "group_b": {
+      "files": 57,
+      "sha_present": 56,
+      "sha_null": 1,
+      "present_but_dirty": 41,
+      "traceable": 15
+    },
+    "group_a": {
+      "files": 29,
+      "sha_present": 0,
+      "field_absent": 19,
+      "no_envelope": 10
+    },
+    "sha_changed_mid_run": []
+  },
+  "rows": [
+    {
+      "file": "artifacts/results/pi_00_verify.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "9be3cf7"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "9be3cf7",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "9be3cf7",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_baseline.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_baseline_20260814T005203_340389.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_compare_r023.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_compare_r023_20260814T030455_004059.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_smoke.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_smoke_20260812T134607_520928.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "07c30f0"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "07c30f0",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "07c30f0",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_smoke_20260813T165057_693480.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "3897f9d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_smoke_20260814T004604_731742.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_sweep.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "3897f9d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_sweep_20260813T164915_803417.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "3897f9d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_sweep_20260813T172027_953480.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "3897f9d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_threads.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_threads_20260814T004508_448017.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_threads_r021.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "704872d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_01_threads_r021_20260814T012811_883755.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "704872d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r025.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "112ad96"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r025_20260814T064204_935932.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "112ad96"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r026.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "112ad96"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r026_20260814T064257_666261.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "112ad96"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r028.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_02_memory_r028_20260814T083810_038585.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r029.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r029_20260814T083938_603778.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r030.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r030_20260814T085104_644158.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r032.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_03_throughput_r032_20260814T090430_249283.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_04_thermal_r031.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_04_thermal_r031_20260814T085254_878186.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_04_thermal_r033.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_04_thermal_r033_20260814T092321_827105.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_05_parity_r034.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_05_parity_r034_20260814T092444_103752.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_05_parity_r035.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_05_parity_r035_20260814T092809_371759.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r024.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r024_20260814T030534_073724.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r036.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "f5b68fb"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "f5b68fb",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "f5b68fb",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r036_20260814T093503_201906.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "f5b68fb"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "f5b68fb",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "f5b68fb",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r037.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "ddd5a9a"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "ddd5a9a",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "ddd5a9a",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "artifacts/results/pi_audit_envelopes_r037_20260814T093622_841923.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "ddd5a9a"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "ddd5a9a",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "ddd5a9a",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "outputs/FER/fer_corrected_results.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/FER/fer_split.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/SER/ser_corrected_results.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/pi/pi_00_verify.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "9be3cf7"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "9be3cf7",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "9be3cf7",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_baseline.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_compare_r023.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_refprobe_VOID.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_smoke_VOID.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "07c30f0"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "07c30f0",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "07c30f0",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_sweep.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "3897f9d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "3897f9d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_threads.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "61c8457"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "61c8457",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_threads_r021_VOID.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "704872d"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "704872d",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_01_threads_r022_x86.json",
+      "group": "B",
+      "verdict": "NULL",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "NULL",
+          "git_sha": null,
+          "git_dirty": null
+        },
+        {
+          "where": "environment_end",
+          "state": "NULL",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_02_memory_r026.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "112ad96"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "112ad96",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_02_memory_r028.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": true,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": false
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_03_throughput_r032.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_04_thermal_r033.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_05_parity_r035.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "e635edf"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "e635edf",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/pi/pi_audit_envelopes_r024.json",
+      "group": "B",
+      "verdict": "PRESENT",
+      "sha": [
+        "662a9dd"
+      ],
+      "sha_stable_start_to_end": true,
+      "dirty": true,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "environment_start",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        },
+        {
+          "where": "environment_end",
+          "state": "PRESENT",
+          "git_sha": "662a9dd",
+          "git_dirty": true
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/deployed4/mcnemar_ser.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_fer.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_fer_xnnpack.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_ser.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_ser8.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_ser8_xnnpack.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/mcnemar_ser_xnnpack.json",
+      "group": "A",
+      "verdict": "NO-ENVELOPE",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": []
+    },
+    {
+      "file": "outputs/quant/quant_00_prepare.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_calibration_sensitivity_fer.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_calibration_sensitivity_fer_xnnpack.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_calibration_sensitivity_ser.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_calibration_sensitivity_ser_xnnpack.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_conversion_manifest.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_delegate_prepare_diag.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_finetune_decomposition_fer.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_finetune_ptq_fer.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_format_evaluation.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_format_evaluation_xnnpack.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_layerwise_fer.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_layerwise_ser.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_qat_control_ser.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_qat_ser.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_selective_fer.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_selective_fer_xnnpack.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_selective_ser.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    },
+    {
+      "file": "outputs/quant/quant_selective_ser_xnnpack.json",
+      "group": "A",
+      "verdict": "FIELD-ABSENT",
+      "sha": [],
+      "sha_stable_start_to_end": true,
+      "dirty": false,
+      "traceable": false,
+      "hits": [
+        {
+          "where": "_environment",
+          "state": "FIELD-ABSENT",
+          "git_sha": null,
+          "git_dirty": null
+        }
+      ]
+    }
+  ],
+  "environment_end": {
+    "timestamp": "2026-08-14T09:37:17",
+    "git_sha": "b94601b",
+    "git_dirty": false,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 944,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1819
+    },
+    "throttled": "0xe0000",
+    "temp_c": 53.6
+  }
+}

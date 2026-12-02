@@ -1,0 +1,7 @@
+# Raspberry Pi 4 runtime for scripts/pi/ (Debian 13, Python 3.13, aarch64).
+# Pinned on purpose: the paper's on-device numbers were measured with exactly these.
+# Install into a venv (Debian marks the system Python as externally managed):
+#   python3 -m venv ~/research/.venv-pi
+#   ~/research/.venv-pi/bin/pip install -r requirements/pi.txt
+ai-edge-litert==2.1.4
+numpy==2.5.2

@@ -1,0 +1,619 @@
+{
+  "item": "latency_compare",
+  "script": "scripts/pi/pi_01_compare.py",
+  "subcommand": "compare",
+  "run": 23,
+  "analysis_only": true,
+  "note": "Recomputation and cross-machine comparison of two existing result files. Takes no timing, loads no model, and is not a measurement -- governor and thermal state are irrelevant to it and are recorded only because the envelope is fixed.",
+  "inputs": {
+    "x86": "outputs/pi/pi_01_threads_r022_x86.json",
+    "pi": "outputs/pi/pi_01_threads.json"
+  },
+  "environment_start": {
+    "timestamp": "2026-08-14T03:04:54",
+    "git_sha": "662a9dd",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "ondemand",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 1100,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0x0",
+    "temp_c": 51.6
+  },
+  "file_checks": {
+    "x86": {
+      "path": "/home/jugantar/research/outputs/pi/pi_01_threads_r022_x86.json",
+      "run": 22,
+      "configs": 24,
+      "file_void": false,
+      "clock_policy": "uncontrolled:no cpufreq interface",
+      "governor_observed": null,
+      "git_sha_start": null,
+      "git_sha_end": null,
+      "git_dirty_start": null,
+      "machine": "AMD64",
+      "litert": "2.1.4",
+      "mode": "requested",
+      "iters": 500,
+      "problems": [],
+      "clean": true
+    },
+    "pi": {
+      "path": "/home/jugantar/research/outputs/pi/pi_01_threads.json",
+      "run": null,
+      "configs": 18,
+      "file_void": false,
+      "clock_policy": null,
+      "governor_observed": "performance",
+      "git_sha_start": "61c8457",
+      "git_sha_end": "61c8457",
+      "git_dirty_start": false,
+      "machine": "aarch64",
+      "litert": "2.1.4",
+      "mode": "default",
+      "iters": 500,
+      "problems": [],
+      "clean": true
+    }
+  },
+  "median_recomputation": {
+    "x86": {
+      "per_config": [
+        {
+          "model": "fer_dynrange",
+          "threads": 1,
+          "stored_median_ms": 68.045,
+          "recomputed_median_ms": 68.04505,
+          "abs_diff_ms": 4.999672644601105e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_dynrange",
+          "threads": 2,
+          "stored_median_ms": 60.6212,
+          "recomputed_median_ms": 60.6212,
+          "abs_diff_ms": 1.5774759276609984e-09,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_dynrange",
+          "threads": 4,
+          "stored_median_ms": 115.3211,
+          "recomputed_median_ms": 115.3211,
+          "abs_diff_ms": 1.7452066458645277e-09,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_dynrange",
+          "threads": 8,
+          "stored_median_ms": 141.3828,
+          "recomputed_median_ms": 141.3828,
+          "abs_diff_ms": 3.2092941637529293e-09,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 1,
+          "stored_median_ms": 12.817,
+          "recomputed_median_ms": 12.81705,
+          "abs_diff_ms": 4.99956468118512e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 2,
+          "stored_median_ms": 7.3742,
+          "recomputed_median_ms": 7.37415,
+          "abs_diff_ms": 4.999814862394203e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 4,
+          "stored_median_ms": 5.3054,
+          "recomputed_median_ms": 5.30535,
+          "abs_diff_ms": 4.99985642727907e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 8,
+          "stored_median_ms": 8.0506,
+          "recomputed_median_ms": 8.05065,
+          "abs_diff_ms": 4.999804017202791e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 1,
+          "stored_median_ms": 5.997,
+          "recomputed_median_ms": 5.997,
+          "abs_diff_ms": 3.844732532343187e-09,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 2,
+          "stored_median_ms": 3.3329,
+          "recomputed_median_ms": 3.3329,
+          "abs_diff_ms": 1.9520518534932307e-10,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 4,
+          "stored_median_ms": 3.5305,
+          "recomputed_median_ms": 3.53055,
+          "abs_diff_ms": 4.999868618327241e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 8,
+          "stored_median_ms": 7.1527,
+          "recomputed_median_ms": 7.1527,
+          "abs_diff_ms": 6.006750652431947e-12,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 1,
+          "stored_median_ms": 4.7364,
+          "recomputed_median_ms": 4.73635,
+          "abs_diff_ms": 4.999837824115616e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 2,
+          "stored_median_ms": 2.4772,
+          "recomputed_median_ms": 2.47715,
+          "abs_diff_ms": 4.9997039884175365e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 4,
+          "stored_median_ms": 1.5255,
+          "recomputed_median_ms": 1.5255,
+          "abs_diff_ms": 1.566951013387552e-10,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 8,
+          "stored_median_ms": 1.6054,
+          "recomputed_median_ms": 1.6054,
+          "abs_diff_ms": 6.988645218086731e-10,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 1,
+          "stored_median_ms": 15.276,
+          "recomputed_median_ms": 15.276,
+          "abs_diff_ms": 1.9043220333969657e-09,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 2,
+          "stored_median_ms": 7.8884,
+          "recomputed_median_ms": 7.88845,
+          "abs_diff_ms": 4.999624416246462e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 4,
+          "stored_median_ms": 4.2383,
+          "recomputed_median_ms": 4.2383,
+          "abs_diff_ms": 2.7471358521324873e-12,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 8,
+          "stored_median_ms": 2.7281,
+          "recomputed_median_ms": 2.7281,
+          "abs_diff_ms": 2.4037438706159264e-10,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 1,
+          "stored_median_ms": 5.4054,
+          "recomputed_median_ms": 5.4054,
+          "abs_diff_ms": 7.097611387507641e-10,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 2,
+          "stored_median_ms": 2.794,
+          "recomputed_median_ms": 2.794,
+          "abs_diff_ms": 5.587974527543338e-12,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 4,
+          "stored_median_ms": 1.625,
+          "recomputed_median_ms": 1.62495,
+          "abs_diff_ms": 4.999595694243908e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 8,
+          "stored_median_ms": 1.8458,
+          "recomputed_median_ms": 1.84585,
+          "abs_diff_ms": 4.999806247640848e-05,
+          "n_raw": 500
+        }
+      ],
+      "worst_abs_diff_ms": 4.999868618327241e-05,
+      "tolerance_ms": 0.0005,
+      "agrees": true,
+      "note": "tolerance is one half of the stored summary's 4-dp rounding"
+    },
+    "pi": {
+      "per_config": [
+        {
+          "model": "fer_dynrange",
+          "threads": 1,
+          "stored_median_ms": 135.0743,
+          "recomputed_median_ms": 135.074282,
+          "abs_diff_ms": 1.8499762290957733e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_dynrange",
+          "threads": 2,
+          "stored_median_ms": 97.8818,
+          "recomputed_median_ms": 97.88178,
+          "abs_diff_ms": 2.049991496733128e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_dynrange",
+          "threads": 4,
+          "stored_median_ms": 99.9967,
+          "recomputed_median_ms": 99.996696,
+          "abs_diff_ms": 4.49993271445237e-06,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 1,
+          "stored_median_ms": 148.3305,
+          "recomputed_median_ms": 148.330456,
+          "abs_diff_ms": 4.449994136734858e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 2,
+          "stored_median_ms": 104.3151,
+          "recomputed_median_ms": 104.31508,
+          "abs_diff_ms": 2.0000121565999507e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_fp32",
+          "threads": 4,
+          "stored_median_ms": 91.9995,
+          "recomputed_median_ms": 91.999527,
+          "abs_diff_ms": 2.7499979196932145e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 1,
+          "stored_median_ms": 65.7217,
+          "recomputed_median_ms": 65.721679,
+          "abs_diff_ms": 2.149995992795084e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 2,
+          "stored_median_ms": 37.0575,
+          "recomputed_median_ms": 37.05745,
+          "abs_diff_ms": 4.999997974408643e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "fer_int8_full_perchannel",
+          "threads": 4,
+          "stored_median_ms": 22.3131,
+          "recomputed_median_ms": 22.313099,
+          "abs_diff_ms": 5.002026810529969e-07,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 1,
+          "stored_median_ms": 103.6891,
+          "recomputed_median_ms": 103.689132,
+          "abs_diff_ms": 3.200022689497928e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 2,
+          "stored_median_ms": 64.3838,
+          "recomputed_median_ms": 64.383794,
+          "abs_diff_ms": 6.499844332097382e-06,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_dynrange",
+          "threads": 4,
+          "stored_median_ms": 46.1638,
+          "recomputed_median_ms": 46.163825,
+          "abs_diff_ms": 2.450012679133806e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 1,
+          "stored_median_ms": 137.7789,
+          "recomputed_median_ms": 137.778897,
+          "abs_diff_ms": 2.500143381212183e-06,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 2,
+          "stored_median_ms": 101.6816,
+          "recomputed_median_ms": 101.681601,
+          "abs_diff_ms": 1.000109364213131e-06,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_fp32",
+          "threads": 4,
+          "stored_median_ms": 75.3233,
+          "recomputed_median_ms": 75.32327,
+          "abs_diff_ms": 2.9999646343981112e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 1,
+          "stored_median_ms": 87.4791,
+          "recomputed_median_ms": 87.479116,
+          "abs_diff_ms": 1.6000167775587215e-05,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 2,
+          "stored_median_ms": 44.9146,
+          "recomputed_median_ms": 44.914608,
+          "abs_diff_ms": 8.499993846555753e-06,
+          "n_raw": 500
+        },
+        {
+          "model": "ser_int8_full_perchannel",
+          "threads": 4,
+          "stored_median_ms": 24.3487,
+          "recomputed_median_ms": 24.348732,
+          "abs_diff_ms": 3.150014027397674e-05,
+          "n_raw": 500
+        }
+      ],
+      "worst_abs_diff_ms": 4.999997974408643e-05,
+      "tolerance_ms": 0.0005,
+      "agrees": true,
+      "note": "tolerance is one half of the stored summary's 4-dp rounding"
+    }
+  },
+  "thread_counts": {
+    "x86": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "pi": [
+      1,
+      2,
+      4
+    ],
+    "matched": [
+      1,
+      2,
+      4
+    ]
+  },
+  "ser_contest": {
+    "x86": [
+      {
+        "threads": 1,
+        "ser_dynrange_median_ms": 4.7364,
+        "ser_int8_full_perchannel_median_ms": 5.4054,
+        "winner": "ser_dynrange",
+        "ratio_slower_over_faster": 1.1413,
+        "mannwhitney": {
+          "u": 5203.0,
+          "z": -26.232986739165046,
+          "p": 1.1177251653995205e-151,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      },
+      {
+        "threads": 2,
+        "ser_dynrange_median_ms": 2.4772,
+        "ser_int8_full_perchannel_median_ms": 2.794,
+        "winner": "ser_dynrange",
+        "ratio_slower_over_faster": 1.1279,
+        "mannwhitney": {
+          "u": 4027.0,
+          "z": -26.490515541529845,
+          "p": 1.2465745164748893e-154,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      },
+      {
+        "threads": 4,
+        "ser_dynrange_median_ms": 1.5255,
+        "ser_int8_full_perchannel_median_ms": 1.625,
+        "winner": "ser_dynrange",
+        "ratio_slower_over_faster": 1.0652,
+        "mannwhitney": {
+          "u": 66791.5,
+          "z": -12.746365091968475,
+          "p": 3.2662298993150003e-37,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      },
+      {
+        "threads": 8,
+        "ser_dynrange_median_ms": 1.6054,
+        "ser_int8_full_perchannel_median_ms": 1.8458,
+        "winner": "ser_dynrange",
+        "ratio_slower_over_faster": 1.1498,
+        "mannwhitney": {
+          "u": 111275.5,
+          "z": -3.005275732834968,
+          "p": 0.002653401896274885,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      }
+    ],
+    "pi": [
+      {
+        "threads": 1,
+        "ser_dynrange_median_ms": 103.6891,
+        "ser_int8_full_perchannel_median_ms": 87.4791,
+        "winner": "ser_int8_full_perchannel",
+        "ratio_slower_over_faster": 1.1853,
+        "mannwhitney": {
+          "u": 250000.0,
+          "z": -27.37233574702184,
+          "p": 5.856216551931736e-165,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      },
+      {
+        "threads": 2,
+        "ser_dynrange_median_ms": 64.3838,
+        "ser_int8_full_perchannel_median_ms": 44.9146,
+        "winner": "ser_int8_full_perchannel",
+        "ratio_slower_over_faster": 1.4335,
+        "mannwhitney": {
+          "u": 250000.0,
+          "z": -27.37233574702184,
+          "p": 5.856216551931736e-165,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": true
+        }
+      },
+      {
+        "threads": 4,
+        "ser_dynrange_median_ms": 46.1638,
+        "ser_int8_full_perchannel_median_ms": 24.3487,
+        "winner": "ser_int8_full_perchannel",
+        "ratio_slower_over_faster": 1.8959,
+        "mannwhitney": {
+          "u": 250000.0,
+          "z": -27.372335582787656,
+          "p": 5.856242913499755e-165,
+          "n1": 500,
+          "n2": 500,
+          "ties_corrected": false
+        }
+      }
+    ]
+  },
+  "model_integrity_cross_check": {
+    "models_in_both": 21,
+    "only_in_a": [],
+    "only_in_b": [],
+    "identical_by_sha256_prefix": [
+      "fer_dynrange.tflite",
+      "fer_fp16.tflite",
+      "fer_fp32.tflite",
+      "fer_int8_full_perchannel.tflite",
+      "fer_int8_full_pertensor.tflite",
+      "ser_dynrange.tflite",
+      "ser_fp16.tflite",
+      "ser_fp32.tflite",
+      "ser_int8_full_perchannel.tflite",
+      "ser_int8_full_pertensor.tflite"
+    ],
+    "identical_by_size_only": [
+      "fer_finetuned_int8.tflite",
+      "fer_int8_selective_k10.tflite",
+      "fer_int8_selective_k15.tflite",
+      "fer_int8_selective_k3.tflite",
+      "fer_int8_selective_k5.tflite",
+      "ser_int8_selective_k10.tflite",
+      "ser_int8_selective_k15.tflite",
+      "ser_int8_selective_k3.tflite",
+      "ser_int8_selective_k5.tflite",
+      "ser_ptq_finetuned_int8.tflite",
+      "ser_qat_int8.tflite"
+    ],
+    "mismatched": [],
+    "all_match": true
+  },
+  "environment_end": {
+    "timestamp": "2026-08-14T03:04:54",
+    "git_sha": "662a9dd",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "ondemand",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 1099,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0x0",
+    "temp_c": 51.1
+  }
+}

@@ -1,0 +1,176 @@
+{
+  "item": "parity_diagnosis",
+  "script": "scripts/pi/pi_06_dynrange_parity_diag.py",
+  "run": 40,
+  "reports_timing": false,
+  "diagnoses": "facial parity difference on fer_dynrange (1607 vs 1613)",
+  "note": "Not a parity re-run and does not replace it. Tests whether this board's delegated path executes fer_dynrange with reference kernels, which is what XNNPACK's missing hybrid depthwise coverage would predict. fer_fp32 is the control.",
+  "parameters": {
+    "threads": 4,
+    "builds": [
+      "fer_dynrange",
+      "fer_fp32"
+    ],
+    "modes": [
+      "default",
+      "reference"
+    ],
+    "test_set": "outputs/FER/fer_test_set.npz",
+    "preprocessing": "(X.astype(float32)/255.0 - IMAGENET_MEAN)/IMAGENET_STD (quant_02:load_fer_test)"
+  },
+  "environment_start": {
+    "timestamp": "2026-08-15T18:17:09",
+    "git_sha": "8c848f4",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 1473,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0x0",
+    "temp_c": 52.6
+  },
+  "provenance": {
+    "git_sha": "8c848f4",
+    "git_dirty": true,
+    "dirty_code_paths": [],
+    "dirty_other_paths": [
+      "outputs/FER/fer_test_set.npz"
+    ],
+    "code_dirty": false,
+    "traceable": true,
+    "gate": "fatal on missing sha; warn on dirty code; ignore dirty prose",
+    "code_scope": {
+      "prefixes": [
+        "pi/",
+        "quant/"
+      ],
+      "files": [
+        "common.py",
+        "config.py",
+        "mcnemar_compare.py"
+      ]
+    }
+  },
+  "x86_reference_values": {
+    "fer_dynrange": {
+      "delegated": 1613,
+      "reference": 1606
+    },
+    "fer_fp32": {
+      "delegated": 1607,
+      "reference": 1607
+    }
+  },
+  "runs": {
+    "fer_dynrange/default": {
+      "ok": true,
+      "mode": "default",
+      "path_kind_expected": "delegated",
+      "delegate_partitions": 15,
+      "plan_nodes": 260,
+      "xnnpack_line_present": true,
+      "n_correct_pi": 1607,
+      "n_correct_x86": 1613,
+      "delta_vs_x86": -6,
+      "seconds": 208.2
+    },
+    "fer_dynrange/reference": {
+      "ok": true,
+      "mode": "reference",
+      "path_kind_expected": "reference",
+      "delegate_partitions": 0,
+      "plan_nodes": 245,
+      "xnnpack_line_present": false,
+      "n_correct_pi": 1616,
+      "n_correct_x86": 1606,
+      "delta_vs_x86": 10,
+      "seconds": 268.8
+    },
+    "fer_fp32/default": {
+      "ok": true,
+      "mode": "default",
+      "path_kind_expected": "delegated",
+      "delegate_partitions": 1,
+      "plan_nodes": 246,
+      "xnnpack_line_present": false,
+      "n_correct_pi": 1607,
+      "n_correct_x86": 1607,
+      "delta_vs_x86": 0,
+      "seconds": 182.0
+    },
+    "fer_fp32/reference": {
+      "ok": true,
+      "mode": "reference",
+      "path_kind_expected": "reference",
+      "delegate_partitions": 0,
+      "plan_nodes": 245,
+      "xnnpack_line_present": false,
+      "n_correct_pi": 1607,
+      "n_correct_x86": 1607,
+      "delta_vs_x86": 0,
+      "seconds": 289.9
+    }
+  },
+  "delegated_vs_reference": {
+    "fer_dynrange": {
+      "n_same": 1907,
+      "n_differ": 41,
+      "agreement": 0.978952772073922,
+      "x86_delegated_vs_reference_delta_samples": 7,
+      "pi_delegated_vs_reference_delta_samples": -9
+    },
+    "fer_fp32": {
+      "n_same": 1948,
+      "n_differ": 0,
+      "agreement": 1.0,
+      "x86_delegated_vs_reference_delta_samples": 0,
+      "pi_delegated_vs_reference_delta_samples": 0
+    }
+  },
+  "environment_end": {
+    "timestamp": "2026-08-15T18:33:02",
+    "git_sha": "8c848f4",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 1156,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0x80000",
+    "temp_c": 80.8
+  },
+  "void": false
+}

@@ -1,0 +1,70 @@
+{
+  "script": "quant/quant_13_stage_fer_test.py",
+  "cmd": "verify",
+  "timestamp": "2026-08-15T17:34:07",
+  "verify": {
+    "bit_identity": {
+      "probed": 24,
+      "max_abs_diff": 0.0,
+      "bit_identical": true
+    },
+    "threads": 8,
+    "path": "delegated (QUANT_XNNPACK=1)",
+    "baseline_file": "outputs\\quant\\quant_format_evaluation_xnnpack.json",
+    "per_format": {
+      "fp32": {
+        "n_correct_npz": 1607,
+        "n_correct_baseline": 1607,
+        "delta_samples": 0,
+        "exact_match": true,
+        "accuracy_npz": 0.8249486652977412,
+        "accuracy_baseline": 0.8249486652977412,
+        "comparison_granularity": "correct counts out of 1948",
+        "seconds": 21.4
+      },
+      "fp16": {
+        "n_correct_npz": 1608,
+        "n_correct_baseline": 1608,
+        "delta_samples": 0,
+        "exact_match": true,
+        "accuracy_npz": 0.8254620123203286,
+        "accuracy_baseline": 0.8254620123203286,
+        "comparison_granularity": "correct counts out of 1948",
+        "seconds": 20.2
+      },
+      "dynrange": {
+        "n_correct_npz": 1613,
+        "n_correct_baseline": 1613,
+        "delta_samples": 0,
+        "exact_match": true,
+        "accuracy_npz": 0.8280287474332649,
+        "accuracy_baseline": 0.8280287474332649,
+        "comparison_granularity": "correct counts out of 1948",
+        "seconds": 272.2
+      },
+      "int8_full_perchannel": {
+        "n_correct_npz": 1399,
+        "n_correct_baseline": 1399,
+        "delta_samples": 0,
+        "exact_match": true,
+        "accuracy_npz": 0.7181724845995893,
+        "accuracy_baseline": 0.7181724845995893,
+        "comparison_granularity": "correct counts out of 1948",
+        "seconds": 18.2
+      },
+      "int8_full_pertensor": {
+        "n_correct_npz": 608,
+        "n_correct_baseline": 608,
+        "delta_samples": 0,
+        "exact_match": true,
+        "accuracy_npz": 0.31211498973305957,
+        "accuracy_baseline": 0.31211498973305957,
+        "comparison_granularity": "correct counts out of 1948",
+        "seconds": 18.3
+      }
+    },
+    "n_exact": 5,
+    "n_compared": 5,
+    "all_exact": true
+  }
+}

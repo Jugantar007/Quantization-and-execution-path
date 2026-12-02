@@ -1,0 +1,3694 @@
+{
+  "item": "thermal",
+  "script": "scripts/pi/pi_04_thermal.py",
+  "subcommand": "thermal",
+  "run": 33,
+  "note": "Sustained thermal soak with a cooldown phase. Answers whether the latency drift seen in shorter runs is a transient toward a plateau or the start of throttling.",
+  "parameters": {
+    "threads": 4,
+    "mode": "default",
+    "soak_s": 900.0,
+    "window_s": 10.0,
+    "cooldown_s": 180.0,
+    "cooldown_interval_s": 5.0,
+    "warmup": 20,
+    "seed": 1234,
+    "max_start_temp_c": 60.0,
+    "models": [
+      "ser_int8_full_perchannel"
+    ]
+  },
+  "environment_start": {
+    "timestamp": "2026-08-14T09:04:30",
+    "git_sha": "e635edf",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 996,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0x80000",
+    "temp_c": 78.9
+  },
+  "governor_observed": "performance",
+  "clock_policy": "pinned:performance",
+  "throttle_bit_reference": {
+    "0": "under_voltage_now",
+    "1": "arm_freq_capped_now",
+    "2": "currently_throttled",
+    "3": "soft_temp_limit_now",
+    "16": "under_voltage_occurred",
+    "17": "arm_freq_capped_occurred",
+    "18": "throttling_occurred",
+    "19": "soft_temp_limit_occurred"
+  },
+  "swap_used_mb_start": 0,
+  "model_integrity": [
+    {
+      "name": "ser_int8_full_perchannel.tflite",
+      "bytes": 449032,
+      "empty": false,
+      "sha256_16": "8d529ad0181b1d18",
+      "expected_bytes": 449032,
+      "expected_sha256_16": "8d529ad0181b1d18",
+      "status": "ok"
+    }
+  ],
+  "precool": [
+    {
+      "model": "ser_int8_full_perchannel",
+      "temp_at_entry_c": 77.9,
+      "temp_at_exit_c": 58.9,
+      "waited_s": 50.0,
+      "target_c": 60.0,
+      "reached_target": true,
+      "samples": [
+        {
+          "t_s": 0.0,
+          "temp_c": 77.9
+        },
+        {
+          "t_s": 5.0,
+          "temp_c": 70.6
+        },
+        {
+          "t_s": 10.0,
+          "temp_c": 67.7
+        },
+        {
+          "t_s": 15.0,
+          "temp_c": 65.7
+        },
+        {
+          "t_s": 20.0,
+          "temp_c": 63.8
+        },
+        {
+          "t_s": 25.0,
+          "temp_c": 62.3
+        },
+        {
+          "t_s": 30.0,
+          "temp_c": 61.8
+        },
+        {
+          "t_s": 35.0,
+          "temp_c": 61.8
+        },
+        {
+          "t_s": 40.0,
+          "temp_c": 60.4
+        },
+        {
+          "t_s": 45.0,
+          "temp_c": 60.4
+        }
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "model": "ser_int8_full_perchannel.tflite",
+      "threads": 4,
+      "mode": "default",
+      "soak_requested_s": 900.0,
+      "window_s": 10.0,
+      "cooldown_requested_s": 180.0,
+      "ok": true,
+      "error": null,
+      "model_bytes": 449032,
+      "swap_mb_before": 0,
+      "throttled_before": {
+        "raw": "0x80000",
+        "value": 524288,
+        "flags": {
+          "under_voltage_now": false,
+          "arm_freq_capped_now": false,
+          "currently_throttled": false,
+          "soft_temp_limit_now": false,
+          "under_voltage_occurred": false,
+          "arm_freq_capped_occurred": false,
+          "throttling_occurred": false,
+          "soft_temp_limit_occurred": true
+        },
+        "any_now": false,
+        "any_since_boot": true
+      },
+      "delegate_partitions": 1,
+      "plan_nodes": 21,
+      "input_dtype": "int8",
+      "soak_start_sample": {
+        "t_s": 0.0,
+        "temp_c": 63.8,
+        "mhz": 1800,
+        "governor": "performance",
+        "throttled": {
+          "raw": "0x80000",
+          "value": 524288,
+          "flags": {
+            "under_voltage_now": false,
+            "arm_freq_capped_now": false,
+            "currently_throttled": false,
+            "soft_temp_limit_now": false,
+            "under_voltage_occurred": false,
+            "arm_freq_capped_occurred": false,
+            "throttling_occurred": false,
+            "soft_temp_limit_occurred": true
+          },
+          "any_now": false,
+          "any_since_boot": true
+        }
+      },
+      "soak_actual_s": 900.0,
+      "windows": [
+        {
+          "index": 0,
+          "t_start_s": 0.0,
+          "elapsed_s": 10.024,
+          "inferences": 403,
+          "throughput_ips": 40.202,
+          "invoke_median_ms": 24.6098,
+          "invoke_p95_ms": 25.186,
+          "t_s": 10.02,
+          "temp_c": 76.4,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80000",
+            "value": 524288,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 1,
+          "t_start_s": 10.02,
+          "elapsed_s": 10.002,
+          "inferences": 402,
+          "throughput_ips": 40.192,
+          "invoke_median_ms": 24.6105,
+          "invoke_p95_ms": 25.3523,
+          "t_s": 20.03,
+          "temp_c": 79.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80000",
+            "value": 524288,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 2,
+          "t_start_s": 20.03,
+          "elapsed_s": 10.015,
+          "inferences": 397,
+          "throughput_ips": 39.641,
+          "invoke_median_ms": 24.7867,
+          "invoke_p95_ms": 25.9093,
+          "t_s": 30.04,
+          "temp_c": 81.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80000",
+            "value": 524288,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 3,
+          "t_start_s": 30.04,
+          "elapsed_s": 10.005,
+          "inferences": 396,
+          "throughput_ips": 39.579,
+          "invoke_median_ms": 24.8397,
+          "invoke_p95_ms": 26.5245,
+          "t_s": 40.05,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 4,
+          "t_start_s": 40.05,
+          "elapsed_s": 10.021,
+          "inferences": 393,
+          "throughput_ips": 39.216,
+          "invoke_median_ms": 25.0321,
+          "invoke_p95_ms": 26.3157,
+          "t_s": 50.07,
+          "temp_c": 81.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 5,
+          "t_start_s": 50.07,
+          "elapsed_s": 10.001,
+          "inferences": 388,
+          "throughput_ips": 38.798,
+          "invoke_median_ms": 25.3787,
+          "invoke_p95_ms": 27.0456,
+          "t_s": 60.07,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80000",
+            "value": 524288,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 6,
+          "t_start_s": 60.07,
+          "elapsed_s": 10.009,
+          "inferences": 384,
+          "throughput_ips": 38.364,
+          "invoke_median_ms": 25.6478,
+          "invoke_p95_ms": 27.428,
+          "t_s": 70.08,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 7,
+          "t_start_s": 70.08,
+          "elapsed_s": 10.013,
+          "inferences": 383,
+          "throughput_ips": 38.251,
+          "invoke_median_ms": 25.7815,
+          "invoke_p95_ms": 27.5479,
+          "t_s": 80.09,
+          "temp_c": 82.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 8,
+          "t_start_s": 80.09,
+          "elapsed_s": 10.026,
+          "inferences": 383,
+          "throughput_ips": 38.2,
+          "invoke_median_ms": 25.9259,
+          "invoke_p95_ms": 27.327,
+          "t_s": 90.12,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 9,
+          "t_start_s": 90.12,
+          "elapsed_s": 10.017,
+          "inferences": 381,
+          "throughput_ips": 38.034,
+          "invoke_median_ms": 26.1537,
+          "invoke_p95_ms": 27.2016,
+          "t_s": 100.13,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 10,
+          "t_start_s": 100.13,
+          "elapsed_s": 10.012,
+          "inferences": 378,
+          "throughput_ips": 37.755,
+          "invoke_median_ms": 26.1883,
+          "invoke_p95_ms": 27.701,
+          "t_s": 110.15,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 11,
+          "t_start_s": 110.15,
+          "elapsed_s": 10.01,
+          "inferences": 376,
+          "throughput_ips": 37.563,
+          "invoke_median_ms": 26.2249,
+          "invoke_p95_ms": 28.27,
+          "t_s": 120.16,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 12,
+          "t_start_s": 120.16,
+          "elapsed_s": 10.024,
+          "inferences": 376,
+          "throughput_ips": 37.511,
+          "invoke_median_ms": 26.2319,
+          "invoke_p95_ms": 28.3409,
+          "t_s": 130.18,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 13,
+          "t_start_s": 130.18,
+          "elapsed_s": 10.012,
+          "inferences": 375,
+          "throughput_ips": 37.455,
+          "invoke_median_ms": 26.3339,
+          "invoke_p95_ms": 27.8491,
+          "t_s": 140.19,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 14,
+          "t_start_s": 140.19,
+          "elapsed_s": 10.018,
+          "inferences": 376,
+          "throughput_ips": 37.534,
+          "invoke_median_ms": 26.2618,
+          "invoke_p95_ms": 28.3502,
+          "t_s": 150.21,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0x80008",
+            "value": 524296,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": false,
+              "throttling_occurred": false,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 15,
+          "t_start_s": 150.21,
+          "elapsed_s": 10.003,
+          "inferences": 371,
+          "throughput_ips": 37.089,
+          "invoke_median_ms": 26.3697,
+          "invoke_p95_ms": 28.3193,
+          "t_s": 160.21,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 16,
+          "t_start_s": 160.21,
+          "elapsed_s": 10.025,
+          "inferences": 375,
+          "throughput_ips": 37.406,
+          "invoke_median_ms": 26.3748,
+          "invoke_p95_ms": 27.8475,
+          "t_s": 170.24,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 17,
+          "t_start_s": 170.24,
+          "elapsed_s": 10.013,
+          "inferences": 371,
+          "throughput_ips": 37.052,
+          "invoke_median_ms": 26.691,
+          "invoke_p95_ms": 28.3476,
+          "t_s": 180.25,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 18,
+          "t_start_s": 180.25,
+          "elapsed_s": 10.023,
+          "inferences": 373,
+          "throughput_ips": 37.213,
+          "invoke_median_ms": 26.6481,
+          "invoke_p95_ms": 27.9525,
+          "t_s": 190.27,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 19,
+          "t_start_s": 190.27,
+          "elapsed_s": 10.007,
+          "inferences": 370,
+          "throughput_ips": 36.974,
+          "invoke_median_ms": 26.793,
+          "invoke_p95_ms": 28.5315,
+          "t_s": 200.28,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 20,
+          "t_start_s": 200.28,
+          "elapsed_s": 10.024,
+          "inferences": 370,
+          "throughput_ips": 36.91,
+          "invoke_median_ms": 26.8086,
+          "invoke_p95_ms": 28.5943,
+          "t_s": 210.3,
+          "temp_c": 82.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 21,
+          "t_start_s": 210.3,
+          "elapsed_s": 10.012,
+          "inferences": 368,
+          "throughput_ips": 36.756,
+          "invoke_median_ms": 26.7745,
+          "invoke_p95_ms": 29.3295,
+          "t_s": 220.32,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 22,
+          "t_start_s": 220.32,
+          "elapsed_s": 10.023,
+          "inferences": 372,
+          "throughput_ips": 37.114,
+          "invoke_median_ms": 26.4602,
+          "invoke_p95_ms": 28.4913,
+          "t_s": 230.34,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 23,
+          "t_start_s": 230.34,
+          "elapsed_s": 10.012,
+          "inferences": 369,
+          "throughput_ips": 36.857,
+          "invoke_median_ms": 26.7828,
+          "invoke_p95_ms": 29.0137,
+          "t_s": 240.35,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 24,
+          "t_start_s": 240.35,
+          "elapsed_s": 10.025,
+          "inferences": 368,
+          "throughput_ips": 36.71,
+          "invoke_median_ms": 26.7477,
+          "invoke_p95_ms": 28.6649,
+          "t_s": 250.38,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 25,
+          "t_start_s": 250.38,
+          "elapsed_s": 10.009,
+          "inferences": 366,
+          "throughput_ips": 36.567,
+          "invoke_median_ms": 26.8651,
+          "invoke_p95_ms": 28.6036,
+          "t_s": 260.39,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 26,
+          "t_start_s": 260.39,
+          "elapsed_s": 10.007,
+          "inferences": 371,
+          "throughput_ips": 37.074,
+          "invoke_median_ms": 26.8256,
+          "invoke_p95_ms": 28.2651,
+          "t_s": 270.39,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 27,
+          "t_start_s": 270.39,
+          "elapsed_s": 10.02,
+          "inferences": 371,
+          "throughput_ips": 37.028,
+          "invoke_median_ms": 26.847,
+          "invoke_p95_ms": 28.2154,
+          "t_s": 280.41,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 28,
+          "t_start_s": 280.41,
+          "elapsed_s": 10.008,
+          "inferences": 367,
+          "throughput_ips": 36.67,
+          "invoke_median_ms": 26.9248,
+          "invoke_p95_ms": 28.6053,
+          "t_s": 290.42,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 29,
+          "t_start_s": 290.42,
+          "elapsed_s": 10.014,
+          "inferences": 369,
+          "throughput_ips": 36.847,
+          "invoke_median_ms": 26.8261,
+          "invoke_p95_ms": 28.527,
+          "t_s": 300.43,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 30,
+          "t_start_s": 300.43,
+          "elapsed_s": 10.017,
+          "inferences": 367,
+          "throughput_ips": 36.638,
+          "invoke_median_ms": 26.9547,
+          "invoke_p95_ms": 28.887,
+          "t_s": 310.45,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 31,
+          "t_start_s": 310.45,
+          "elapsed_s": 10.009,
+          "inferences": 366,
+          "throughput_ips": 36.567,
+          "invoke_median_ms": 26.8113,
+          "invoke_p95_ms": 29.4862,
+          "t_s": 320.46,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 32,
+          "t_start_s": 320.46,
+          "elapsed_s": 10.022,
+          "inferences": 368,
+          "throughput_ips": 36.719,
+          "invoke_median_ms": 26.8703,
+          "invoke_p95_ms": 28.9293,
+          "t_s": 330.48,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 33,
+          "t_start_s": 330.48,
+          "elapsed_s": 10.007,
+          "inferences": 361,
+          "throughput_ips": 36.074,
+          "invoke_median_ms": 26.876,
+          "invoke_p95_ms": 29.4709,
+          "t_s": 340.49,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 34,
+          "t_start_s": 340.49,
+          "elapsed_s": 10.016,
+          "inferences": 366,
+          "throughput_ips": 36.541,
+          "invoke_median_ms": 26.9184,
+          "invoke_p95_ms": 28.4168,
+          "t_s": 350.51,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 35,
+          "t_start_s": 350.51,
+          "elapsed_s": 10.024,
+          "inferences": 369,
+          "throughput_ips": 36.812,
+          "invoke_median_ms": 26.8472,
+          "invoke_p95_ms": 28.3264,
+          "t_s": 360.53,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 36,
+          "t_start_s": 360.53,
+          "elapsed_s": 10.003,
+          "inferences": 367,
+          "throughput_ips": 36.689,
+          "invoke_median_ms": 26.9336,
+          "invoke_p95_ms": 28.3258,
+          "t_s": 370.53,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 37,
+          "t_start_s": 370.53,
+          "elapsed_s": 10.003,
+          "inferences": 365,
+          "throughput_ips": 36.489,
+          "invoke_median_ms": 26.888,
+          "invoke_p95_ms": 28.4425,
+          "t_s": 380.54,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 38,
+          "t_start_s": 380.54,
+          "elapsed_s": 10.016,
+          "inferences": 365,
+          "throughput_ips": 36.443,
+          "invoke_median_ms": 26.8958,
+          "invoke_p95_ms": 29.2933,
+          "t_s": 390.55,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 39,
+          "t_start_s": 390.55,
+          "elapsed_s": 10.002,
+          "inferences": 363,
+          "throughput_ips": 36.291,
+          "invoke_median_ms": 27.0113,
+          "invoke_p95_ms": 29.6545,
+          "t_s": 400.55,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 40,
+          "t_start_s": 400.55,
+          "elapsed_s": 10.008,
+          "inferences": 363,
+          "throughput_ips": 36.271,
+          "invoke_median_ms": 26.9403,
+          "invoke_p95_ms": 28.6298,
+          "t_s": 410.56,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 41,
+          "t_start_s": 410.56,
+          "elapsed_s": 10.025,
+          "inferences": 358,
+          "throughput_ips": 35.71,
+          "invoke_median_ms": 26.8998,
+          "invoke_p95_ms": 28.6069,
+          "t_s": 420.59,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 42,
+          "t_start_s": 420.59,
+          "elapsed_s": 10.004,
+          "inferences": 364,
+          "throughput_ips": 36.384,
+          "invoke_median_ms": 27.0541,
+          "invoke_p95_ms": 28.4341,
+          "t_s": 430.59,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 43,
+          "t_start_s": 430.59,
+          "elapsed_s": 10.014,
+          "inferences": 361,
+          "throughput_ips": 36.05,
+          "invoke_median_ms": 27.0372,
+          "invoke_p95_ms": 28.6951,
+          "t_s": 440.61,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 44,
+          "t_start_s": 440.61,
+          "elapsed_s": 10.028,
+          "inferences": 365,
+          "throughput_ips": 36.399,
+          "invoke_median_ms": 27.0079,
+          "invoke_p95_ms": 29.0091,
+          "t_s": 450.63,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 45,
+          "t_start_s": 450.63,
+          "elapsed_s": 10.02,
+          "inferences": 364,
+          "throughput_ips": 36.329,
+          "invoke_median_ms": 26.9706,
+          "invoke_p95_ms": 29.3407,
+          "t_s": 460.65,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 46,
+          "t_start_s": 460.65,
+          "elapsed_s": 10.002,
+          "inferences": 362,
+          "throughput_ips": 36.193,
+          "invoke_median_ms": 27.0053,
+          "invoke_p95_ms": 28.9466,
+          "t_s": 470.65,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 47,
+          "t_start_s": 470.65,
+          "elapsed_s": 10.005,
+          "inferences": 359,
+          "throughput_ips": 35.883,
+          "invoke_median_ms": 26.9507,
+          "invoke_p95_ms": 29.7591,
+          "t_s": 480.66,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 48,
+          "t_start_s": 480.66,
+          "elapsed_s": 10.013,
+          "inferences": 362,
+          "throughput_ips": 36.152,
+          "invoke_median_ms": 27.1944,
+          "invoke_p95_ms": 28.831,
+          "t_s": 490.67,
+          "temp_c": 85.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 49,
+          "t_start_s": 490.67,
+          "elapsed_s": 10.014,
+          "inferences": 364,
+          "throughput_ips": 36.35,
+          "invoke_median_ms": 27.1076,
+          "invoke_p95_ms": 28.5429,
+          "t_s": 500.69,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 50,
+          "t_start_s": 500.69,
+          "elapsed_s": 10.01,
+          "inferences": 367,
+          "throughput_ips": 36.663,
+          "invoke_median_ms": 26.9405,
+          "invoke_p95_ms": 28.4796,
+          "t_s": 510.7,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 51,
+          "t_start_s": 510.7,
+          "elapsed_s": 10.001,
+          "inferences": 365,
+          "throughput_ips": 36.498,
+          "invoke_median_ms": 27.012,
+          "invoke_p95_ms": 28.7372,
+          "t_s": 520.7,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 52,
+          "t_start_s": 520.7,
+          "elapsed_s": 10.017,
+          "inferences": 363,
+          "throughput_ips": 36.237,
+          "invoke_median_ms": 27.0533,
+          "invoke_p95_ms": 29.8889,
+          "t_s": 530.71,
+          "temp_c": 85.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 53,
+          "t_start_s": 530.71,
+          "elapsed_s": 10.015,
+          "inferences": 359,
+          "throughput_ips": 35.848,
+          "invoke_median_ms": 27.024,
+          "invoke_p95_ms": 29.5387,
+          "t_s": 540.73,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 54,
+          "t_start_s": 540.73,
+          "elapsed_s": 10.027,
+          "inferences": 361,
+          "throughput_ips": 36.004,
+          "invoke_median_ms": 27.0948,
+          "invoke_p95_ms": 30.055,
+          "t_s": 550.76,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 55,
+          "t_start_s": 550.76,
+          "elapsed_s": 10.002,
+          "inferences": 362,
+          "throughput_ips": 36.192,
+          "invoke_median_ms": 26.9987,
+          "invoke_p95_ms": 28.7405,
+          "t_s": 560.76,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 56,
+          "t_start_s": 560.76,
+          "elapsed_s": 10.015,
+          "inferences": 366,
+          "throughput_ips": 36.545,
+          "invoke_median_ms": 26.9961,
+          "invoke_p95_ms": 28.4078,
+          "t_s": 570.77,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 57,
+          "t_start_s": 570.77,
+          "elapsed_s": 10.019,
+          "inferences": 359,
+          "throughput_ips": 35.832,
+          "invoke_median_ms": 27.0244,
+          "invoke_p95_ms": 28.8685,
+          "t_s": 580.79,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 58,
+          "t_start_s": 580.79,
+          "elapsed_s": 10.019,
+          "inferences": 364,
+          "throughput_ips": 36.333,
+          "invoke_median_ms": 27.0569,
+          "invoke_p95_ms": 29.054,
+          "t_s": 590.81,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 59,
+          "t_start_s": 590.81,
+          "elapsed_s": 10.024,
+          "inferences": 362,
+          "throughput_ips": 36.114,
+          "invoke_median_ms": 27.1247,
+          "invoke_p95_ms": 28.9642,
+          "t_s": 600.83,
+          "temp_c": 82.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 60,
+          "t_start_s": 600.83,
+          "elapsed_s": 10.006,
+          "inferences": 359,
+          "throughput_ips": 35.877,
+          "invoke_median_ms": 27.1825,
+          "invoke_p95_ms": 30.0362,
+          "t_s": 610.84,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 61,
+          "t_start_s": 610.84,
+          "elapsed_s": 10.003,
+          "inferences": 362,
+          "throughput_ips": 36.19,
+          "invoke_median_ms": 27.0273,
+          "invoke_p95_ms": 28.8134,
+          "t_s": 620.84,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 62,
+          "t_start_s": 620.84,
+          "elapsed_s": 10.021,
+          "inferences": 361,
+          "throughput_ips": 36.024,
+          "invoke_median_ms": 27.0654,
+          "invoke_p95_ms": 29.2443,
+          "t_s": 630.86,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 63,
+          "t_start_s": 630.86,
+          "elapsed_s": 10.019,
+          "inferences": 360,
+          "throughput_ips": 35.932,
+          "invoke_median_ms": 27.0445,
+          "invoke_p95_ms": 28.6292,
+          "t_s": 640.88,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 64,
+          "t_start_s": 640.88,
+          "elapsed_s": 10.006,
+          "inferences": 358,
+          "throughput_ips": 35.779,
+          "invoke_median_ms": 27.0054,
+          "invoke_p95_ms": 29.1866,
+          "t_s": 650.89,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 65,
+          "t_start_s": 650.89,
+          "elapsed_s": 10.019,
+          "inferences": 358,
+          "throughput_ips": 35.733,
+          "invoke_median_ms": 27.3801,
+          "invoke_p95_ms": 28.6926,
+          "t_s": 660.91,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 66,
+          "t_start_s": 660.91,
+          "elapsed_s": 10.006,
+          "inferences": 362,
+          "throughput_ips": 36.177,
+          "invoke_median_ms": 27.1463,
+          "invoke_p95_ms": 29.0147,
+          "t_s": 670.91,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 67,
+          "t_start_s": 670.91,
+          "elapsed_s": 10.004,
+          "inferences": 359,
+          "throughput_ips": 35.885,
+          "invoke_median_ms": 26.9547,
+          "invoke_p95_ms": 30.115,
+          "t_s": 680.92,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 68,
+          "t_start_s": 680.92,
+          "elapsed_s": 10.013,
+          "inferences": 366,
+          "throughput_ips": 36.554,
+          "invoke_median_ms": 27.0228,
+          "invoke_p95_ms": 28.7137,
+          "t_s": 690.93,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 69,
+          "t_start_s": 690.93,
+          "elapsed_s": 10.02,
+          "inferences": 359,
+          "throughput_ips": 35.829,
+          "invoke_median_ms": 27.1261,
+          "invoke_p95_ms": 30.1837,
+          "t_s": 700.95,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 70,
+          "t_start_s": 700.95,
+          "elapsed_s": 10.025,
+          "inferences": 360,
+          "throughput_ips": 35.912,
+          "invoke_median_ms": 26.9715,
+          "invoke_p95_ms": 31.0571,
+          "t_s": 710.98,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 71,
+          "t_start_s": 710.98,
+          "elapsed_s": 10.002,
+          "inferences": 359,
+          "throughput_ips": 35.894,
+          "invoke_median_ms": 26.9813,
+          "invoke_p95_ms": 28.8736,
+          "t_s": 720.98,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 72,
+          "t_start_s": 720.98,
+          "elapsed_s": 10.0,
+          "inferences": 363,
+          "throughput_ips": 36.299,
+          "invoke_median_ms": 26.9458,
+          "invoke_p95_ms": 28.4559,
+          "t_s": 730.98,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 73,
+          "t_start_s": 730.98,
+          "elapsed_s": 10.021,
+          "inferences": 367,
+          "throughput_ips": 36.623,
+          "invoke_median_ms": 26.938,
+          "invoke_p95_ms": 28.3895,
+          "t_s": 741.0,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 74,
+          "t_start_s": 741.0,
+          "elapsed_s": 10.02,
+          "inferences": 363,
+          "throughput_ips": 36.228,
+          "invoke_median_ms": 26.9594,
+          "invoke_p95_ms": 28.7624,
+          "t_s": 751.02,
+          "temp_c": 84.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 75,
+          "t_start_s": 751.02,
+          "elapsed_s": 10.013,
+          "inferences": 362,
+          "throughput_ips": 36.154,
+          "invoke_median_ms": 27.0208,
+          "invoke_p95_ms": 29.731,
+          "t_s": 761.03,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 76,
+          "t_start_s": 761.03,
+          "elapsed_s": 10.023,
+          "inferences": 367,
+          "throughput_ips": 36.616,
+          "invoke_median_ms": 26.9028,
+          "invoke_p95_ms": 28.8761,
+          "t_s": 771.05,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 77,
+          "t_start_s": 771.05,
+          "elapsed_s": 10.005,
+          "inferences": 365,
+          "throughput_ips": 36.481,
+          "invoke_median_ms": 26.9573,
+          "invoke_p95_ms": 28.5987,
+          "t_s": 781.06,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 78,
+          "t_start_s": 781.06,
+          "elapsed_s": 10.011,
+          "inferences": 365,
+          "throughput_ips": 36.46,
+          "invoke_median_ms": 26.9279,
+          "invoke_p95_ms": 28.3913,
+          "t_s": 791.07,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 79,
+          "t_start_s": 791.07,
+          "elapsed_s": 10.025,
+          "inferences": 369,
+          "throughput_ips": 36.808,
+          "invoke_median_ms": 26.9463,
+          "invoke_p95_ms": 28.3901,
+          "t_s": 801.1,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 80,
+          "t_start_s": 801.1,
+          "elapsed_s": 10.006,
+          "inferences": 366,
+          "throughput_ips": 36.58,
+          "invoke_median_ms": 26.7773,
+          "invoke_p95_ms": 28.5671,
+          "t_s": 811.1,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 81,
+          "t_start_s": 811.1,
+          "elapsed_s": 10.002,
+          "inferences": 364,
+          "throughput_ips": 36.394,
+          "invoke_median_ms": 26.7181,
+          "invoke_p95_ms": 30.1503,
+          "t_s": 821.1,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 82,
+          "t_start_s": 821.1,
+          "elapsed_s": 10.003,
+          "inferences": 368,
+          "throughput_ips": 36.791,
+          "invoke_median_ms": 26.8277,
+          "invoke_p95_ms": 28.7875,
+          "t_s": 831.11,
+          "temp_c": 84.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 83,
+          "t_start_s": 831.11,
+          "elapsed_s": 10.023,
+          "inferences": 367,
+          "throughput_ips": 36.616,
+          "invoke_median_ms": 26.8311,
+          "invoke_p95_ms": 28.9157,
+          "t_s": 841.13,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 84,
+          "t_start_s": 841.13,
+          "elapsed_s": 10.007,
+          "inferences": 364,
+          "throughput_ips": 36.375,
+          "invoke_median_ms": 26.819,
+          "invoke_p95_ms": 29.5804,
+          "t_s": 851.14,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 85,
+          "t_start_s": 851.14,
+          "elapsed_s": 10.004,
+          "inferences": 365,
+          "throughput_ips": 36.485,
+          "invoke_median_ms": 26.7511,
+          "invoke_p95_ms": 29.2282,
+          "t_s": 861.14,
+          "temp_c": 82.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 86,
+          "t_start_s": 861.14,
+          "elapsed_s": 10.008,
+          "inferences": 367,
+          "throughput_ips": 36.67,
+          "invoke_median_ms": 26.8865,
+          "invoke_p95_ms": 28.5943,
+          "t_s": 871.15,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 87,
+          "t_start_s": 871.15,
+          "elapsed_s": 10.023,
+          "inferences": 363,
+          "throughput_ips": 36.216,
+          "invoke_median_ms": 26.835,
+          "invoke_p95_ms": 28.1929,
+          "t_s": 881.17,
+          "temp_c": 83.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "index": 88,
+          "t_start_s": 881.17,
+          "elapsed_s": 10.013,
+          "inferences": 367,
+          "throughput_ips": 36.651,
+          "invoke_median_ms": 26.8918,
+          "invoke_p95_ms": 28.1916,
+          "t_s": 891.18,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        }
+      ],
+      "inferences_total": 33106,
+      "invoke_contamination": {
+        "n": 33106,
+        "median": 26.8084,
+        "p95": 28.5997,
+        "p95_over_median": 1.0668,
+        "outlier_factor": 1.5,
+        "n_above": 184,
+        "frac_above": 0.00556,
+        "verdict": "quiet",
+        "fatal": false,
+        "note": "Diagnostic, never voiding -- see docstring. Thresholds set from a quiet Pi run and a contended x86 run."
+      },
+      "cooldown": [
+        {
+          "t_s": 900.02,
+          "temp_c": 83.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0008",
+            "value": 917512,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": true,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": true,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 905.02,
+          "temp_c": 73.0,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 910.03,
+          "temp_c": 71.1,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 915.03,
+          "temp_c": 68.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 920.04,
+          "temp_c": 66.7,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 925.04,
+          "temp_c": 66.2,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 930.04,
+          "temp_c": 64.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 935.05,
+          "temp_c": 63.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 940.05,
+          "temp_c": 63.8,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 945.05,
+          "temp_c": 63.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 950.06,
+          "temp_c": 62.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 955.06,
+          "temp_c": 60.4,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 960.07,
+          "temp_c": 60.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 965.07,
+          "temp_c": 61.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 970.07,
+          "temp_c": 61.3,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 975.08,
+          "temp_c": 59.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 980.08,
+          "temp_c": 59.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 985.08,
+          "temp_c": 59.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 990.09,
+          "temp_c": 58.4,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 995.09,
+          "temp_c": 58.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1000.1,
+          "temp_c": 59.4,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1005.1,
+          "temp_c": 58.4,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1010.1,
+          "temp_c": 57.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1015.11,
+          "temp_c": 57.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1020.11,
+          "temp_c": 57.9,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1025.11,
+          "temp_c": 57.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1030.12,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1035.12,
+          "temp_c": 57.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1040.13,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1045.13,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1050.13,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1055.14,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1060.14,
+          "temp_c": 56.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1065.15,
+          "temp_c": 55.5,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1070.15,
+          "temp_c": 56.0,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        },
+        {
+          "t_s": 1075.15,
+          "temp_c": 55.0,
+          "mhz": 1800,
+          "governor": "performance",
+          "throttled": {
+            "raw": "0xe0000",
+            "value": 917504,
+            "flags": {
+              "under_voltage_now": false,
+              "arm_freq_capped_now": false,
+              "currently_throttled": false,
+              "soft_temp_limit_now": false,
+              "under_voltage_occurred": false,
+              "arm_freq_capped_occurred": true,
+              "throttling_occurred": true,
+              "soft_temp_limit_occurred": true
+            },
+            "any_now": false,
+            "any_since_boot": true
+          }
+        }
+      ],
+      "xnnpack_line_present": true,
+      "stderr": "INFO: Created TensorFlow Lite XNNPACK delegate for CPU.",
+      "swap_mb_after": 0,
+      "throttled_after": {
+        "raw": "0xe0000",
+        "value": 917504,
+        "flags": {
+          "under_voltage_now": false,
+          "arm_freq_capped_now": false,
+          "currently_throttled": false,
+          "soft_temp_limit_now": false,
+          "under_voltage_occurred": false,
+          "arm_freq_capped_occurred": true,
+          "throttling_occurred": true,
+          "soft_temp_limit_occurred": true
+        },
+        "any_now": false,
+        "any_since_boot": true
+      },
+      "void_reasons": [],
+      "precool": {
+        "temp_at_entry_c": 77.9,
+        "temp_at_exit_c": 58.9,
+        "waited_s": 50.0,
+        "target_c": 60.0,
+        "reached_target": true,
+        "samples": [
+          {
+            "t_s": 0.0,
+            "temp_c": 77.9
+          },
+          {
+            "t_s": 5.0,
+            "temp_c": 70.6
+          },
+          {
+            "t_s": 10.0,
+            "temp_c": 67.7
+          },
+          {
+            "t_s": 15.0,
+            "temp_c": 65.7
+          },
+          {
+            "t_s": 20.0,
+            "temp_c": 63.8
+          },
+          {
+            "t_s": 25.0,
+            "temp_c": 62.3
+          },
+          {
+            "t_s": 30.0,
+            "temp_c": 61.8
+          },
+          {
+            "t_s": 35.0,
+            "temp_c": 61.8
+          },
+          {
+            "t_s": 40.0,
+            "temp_c": 60.4
+          },
+          {
+            "t_s": 45.0,
+            "temp_c": 60.4
+          }
+        ]
+      },
+      "analysis": {
+        "temp_start_c": 76.4,
+        "temp_peak_c": 85.2,
+        "temp_end_c": 83.3,
+        "temp_rise_c": 8.8,
+        "plateau_reached": true,
+        "plateau_after_s": 170.24,
+        "plateau_temp_c": 84.7,
+        "plateau_tolerance_c": 1.0,
+        "throttled_now_at_any_point": true,
+        "throttled_since_boot_flag": true,
+        "soft_temp_limit_hit": true,
+        "arm_freq_capped": false,
+        "mhz_min": 1800,
+        "mhz_max": 1800,
+        "latency_first_decile_ms": 24.9359,
+        "latency_last_decile_ms": 26.8294,
+        "latency_drift_pct": 7.593,
+        "throughput_first_decile_ips": 39.398,
+        "throughput_last_decile_ips": 36.55,
+        "throughput_drift_pct": -7.226,
+        "cooldown_temp_start_c": 83.3,
+        "cooldown_temp_end_c": 55.0
+      }
+    }
+  ],
+  "swap_used_mb_end": 0,
+  "environment_end": {
+    "timestamp": "2026-08-14T09:23:21",
+    "git_sha": "e635edf",
+    "git_dirty": true,
+    "board": "Raspberry Pi 4 Model B Rev 1.5",
+    "cpu_model": "Raspberry Pi 4 Model B Rev 1.5",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "platform": "Linux-6.18.34+rpt-rpi-v8-aarch64-with-glibc2.41",
+    "kernel": "6.18.34+rpt-rpi-v8",
+    "machine": "aarch64",
+    "cores": 4,
+    "python": "3.13.5",
+    "litert": "2.1.4",
+    "numpy": "2.5.2",
+    "governor": "performance",
+    "clock": {
+      "current_mhz": 1800,
+      "max_mhz": 1800
+    },
+    "memory": {
+      "total_mb": 1844,
+      "available_mb": 998,
+      "swap_total_mb": 1843,
+      "swap_free_mb": 1843
+    },
+    "throttled": "0xe0000",
+    "temp_c": 56.5
+  },
+  "void": false
+}

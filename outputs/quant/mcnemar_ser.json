@@ -1,0 +1,461 @@
+{
+  "model": "ser",
+  "n_test_samples": 240,
+  "alpha": 0.05,
+  "multiple_comparison_correction": "Holm-Bonferroni within model",
+  "n_comparisons": 21,
+  "accuracy_by_format": {
+    "fp32": 70.833,
+    "fp16": 70.833,
+    "dynrange": 71.25,
+    "int8_full_perchannel": 59.583,
+    "int8_full_pertensor": 62.5,
+    "qat_int8": 70.0,
+    "ptq_finetuned_int8": 65.417
+  },
+  "comparisons": [
+    {
+      "format_a": "fp32",
+      "format_b": "fp16",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.7083333333333334,
+      "acc_diff_points": 0.0,
+      "paired_ci95_points": [
+        0.0,
+        0.0
+      ],
+      "agreement": 1.0,
+      "b": 0,
+      "c": 0,
+      "n_discordant": 0,
+      "test": "none",
+      "statistic": null,
+      "p_value": 1.0,
+      "note": "formats produce identical predictions on every sample",
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp32",
+      "format_b": "dynrange",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.7125,
+      "acc_diff_points": -0.417,
+      "paired_ci95_points": [
+        -2.5,
+        1.667
+      ],
+      "agreement": 0.9666666666666667,
+      "b": 3,
+      "c": 4,
+      "n_discordant": 7,
+      "test": "exact binomial",
+      "statistic": 3.0,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "fp32",
+      "format_b": "int8_full_perchannel",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.5958333333333333,
+      "acc_diff_points": 11.25,
+      "paired_ci95_points": [
+        6.667,
+        16.25
+      ],
+      "agreement": 0.8166666666666667,
+      "b": 32,
+      "c": 5,
+      "n_discordant": 37,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 18.27027027027027,
+      "p_value": 1.916753455669746e-05,
+      "p_holm": 0.00038335069113394925,
+      "significant_holm": true,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "fp32",
+      "format_b": "int8_full_pertensor",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.625,
+      "acc_diff_points": 8.333,
+      "paired_ci95_points": [
+        3.75,
+        12.917
+      ],
+      "agreement": 0.8291666666666667,
+      "b": 27,
+      "c": 7,
+      "n_discordant": 34,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 10.617647058823529,
+      "p_value": 0.0011201348827110807,
+      "p_holm": 0.01792215812337729,
+      "significant_holm": true,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp32",
+      "format_b": "qat_int8",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.7,
+      "acc_diff_points": 0.833,
+      "paired_ci95_points": [
+        -2.083,
+        3.75
+      ],
+      "agreement": 0.9458333333333333,
+      "b": 7,
+      "c": 5,
+      "n_discordant": 12,
+      "test": "exact binomial",
+      "statistic": 5.0,
+      "p_value": 0.7744140625,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "fp32",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": 5.417,
+      "paired_ci95_points": [
+        1.667,
+        9.167
+      ],
+      "agreement": 0.8916666666666667,
+      "b": 17,
+      "c": 4,
+      "n_discordant": 21,
+      "test": "exact binomial",
+      "statistic": 4.0,
+      "p_value": 0.007197380065917969,
+      "p_holm": 0.08636856079101562,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp16",
+      "format_b": "dynrange",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.7125,
+      "acc_diff_points": -0.417,
+      "paired_ci95_points": [
+        -2.5,
+        1.667
+      ],
+      "agreement": 0.9666666666666667,
+      "b": 3,
+      "c": 4,
+      "n_discordant": 7,
+      "test": "exact binomial",
+      "statistic": 3.0,
+      "p_value": 1.0,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp16",
+      "format_b": "int8_full_perchannel",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.5958333333333333,
+      "acc_diff_points": 11.25,
+      "paired_ci95_points": [
+        6.667,
+        16.25
+      ],
+      "agreement": 0.8166666666666667,
+      "b": 32,
+      "c": 5,
+      "n_discordant": 37,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 18.27027027027027,
+      "p_value": 1.916753455669746e-05,
+      "p_holm": 0.00038335069113394925,
+      "significant_holm": true,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp16",
+      "format_b": "int8_full_pertensor",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.625,
+      "acc_diff_points": 8.333,
+      "paired_ci95_points": [
+        3.75,
+        12.917
+      ],
+      "agreement": 0.8291666666666667,
+      "b": 27,
+      "c": 7,
+      "n_discordant": 34,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 10.617647058823529,
+      "p_value": 0.0011201348827110807,
+      "p_holm": 0.01792215812337729,
+      "significant_holm": true,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp16",
+      "format_b": "qat_int8",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.7,
+      "acc_diff_points": 0.833,
+      "paired_ci95_points": [
+        -2.083,
+        3.75
+      ],
+      "agreement": 0.9458333333333333,
+      "b": 7,
+      "c": 5,
+      "n_discordant": 12,
+      "test": "exact binomial",
+      "statistic": 5.0,
+      "p_value": 0.7744140625,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "fp16",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.7083333333333334,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": 5.417,
+      "paired_ci95_points": [
+        1.667,
+        9.167
+      ],
+      "agreement": 0.8916666666666667,
+      "b": 17,
+      "c": 4,
+      "n_discordant": 21,
+      "test": "exact binomial",
+      "statistic": 4.0,
+      "p_value": 0.007197380065917969,
+      "p_holm": 0.08636856079101562,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "dynrange",
+      "format_b": "int8_full_perchannel",
+      "accuracy_a": 0.7125,
+      "accuracy_b": 0.5958333333333333,
+      "acc_diff_points": 11.667,
+      "paired_ci95_points": [
+        7.5,
+        16.25
+      ],
+      "agreement": 0.8416666666666667,
+      "b": 30,
+      "c": 2,
+      "n_discordant": 32,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 22.78125,
+      "p_value": 1.8152814274403543e-06,
+      "p_holm": 3.812090997624744e-05,
+      "significant_holm": true,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "dynrange",
+      "format_b": "int8_full_pertensor",
+      "accuracy_a": 0.7125,
+      "accuracy_b": 0.625,
+      "acc_diff_points": 8.75,
+      "paired_ci95_points": [
+        5.0,
+        12.917
+      ],
+      "agreement": 0.8625,
+      "b": 24,
+      "c": 3,
+      "n_discordant": 27,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 14.814814814814815,
+      "p_value": 0.00011860013866224722,
+      "p_holm": 0.00213480249592045,
+      "significant_holm": true,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "dynrange",
+      "format_b": "qat_int8",
+      "accuracy_a": 0.7125,
+      "accuracy_b": 0.7,
+      "acc_diff_points": 1.25,
+      "paired_ci95_points": [
+        -1.667,
+        4.583
+      ],
+      "agreement": 0.9291666666666667,
+      "b": 9,
+      "c": 6,
+      "n_discordant": 15,
+      "test": "exact binomial",
+      "statistic": 6.0,
+      "p_value": 0.6072387695312499,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "dynrange",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.7125,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": 5.833,
+      "paired_ci95_points": [
+        2.5,
+        9.583
+      ],
+      "agreement": 0.8916666666666667,
+      "b": 17,
+      "c": 3,
+      "n_discordant": 20,
+      "test": "exact binomial",
+      "statistic": 3.0,
+      "p_value": 0.0025768280029296875,
+      "p_holm": 0.036075592041015625,
+      "significant_holm": true,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "int8_full_perchannel",
+      "format_b": "int8_full_pertensor",
+      "accuracy_a": 0.5958333333333333,
+      "accuracy_b": 0.625,
+      "acc_diff_points": -2.917,
+      "paired_ci95_points": [
+        -5.417,
+        -0.833
+      ],
+      "agreement": 0.95,
+      "b": 1,
+      "c": 8,
+      "n_discordant": 9,
+      "test": "exact binomial",
+      "statistic": 1.0,
+      "p_value": 0.0390625,
+      "p_holm": 0.3515625,
+      "significant_holm": false,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "int8_full_perchannel",
+      "format_b": "qat_int8",
+      "accuracy_a": 0.5958333333333333,
+      "accuracy_b": 0.7,
+      "acc_diff_points": -10.417,
+      "paired_ci95_points": [
+        -15.417,
+        -5.417
+      ],
+      "agreement": 0.8,
+      "b": 7,
+      "c": 32,
+      "n_discordant": 39,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 14.76923076923077,
+      "p_value": 0.0001215019756430812,
+      "p_holm": 0.00213480249592045,
+      "significant_holm": true,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "int8_full_perchannel",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.5958333333333333,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": -5.833,
+      "paired_ci95_points": [
+        -10.0,
+        -1.667
+      ],
+      "agreement": 0.8625,
+      "b": 7,
+      "c": 21,
+      "n_discordant": 28,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 6.035714285714286,
+      "p_value": 0.014019277113959906,
+      "p_holm": 0.14019277113959905,
+      "significant_holm": false,
+      "is_key_pair": true
+    },
+    {
+      "format_a": "int8_full_pertensor",
+      "format_b": "qat_int8",
+      "accuracy_a": 0.625,
+      "accuracy_b": 0.7,
+      "acc_diff_points": -7.5,
+      "paired_ci95_points": [
+        -12.5,
+        -2.5
+      ],
+      "agreement": 0.8083333333333333,
+      "b": 10,
+      "c": 28,
+      "n_discordant": 38,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 7.605263157894737,
+      "p_value": 0.0058198169540098505,
+      "p_holm": 0.07565762040212806,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "int8_full_pertensor",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.625,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": -2.917,
+      "paired_ci95_points": [
+        -7.083,
+        1.25
+      ],
+      "agreement": 0.8666666666666667,
+      "b": 10,
+      "c": 17,
+      "n_discordant": 27,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 1.3333333333333333,
+      "p_value": 0.24821307898992026,
+      "p_holm": 1.0,
+      "significant_holm": false,
+      "is_key_pair": false
+    },
+    {
+      "format_a": "qat_int8",
+      "format_b": "ptq_finetuned_int8",
+      "accuracy_a": 0.7,
+      "accuracy_b": 0.6541666666666667,
+      "acc_diff_points": 4.583,
+      "paired_ci95_points": [
+        0.417,
+        8.75
+      ],
+      "agreement": 0.8541666666666666,
+      "b": 20,
+      "c": 9,
+      "n_discordant": 29,
+      "test": "chi-square (continuity corrected)",
+      "statistic": 3.4482758620689653,
+      "p_value": 0.06331778683004569,
+      "p_holm": 0.5065422946403655,
+      "significant_holm": false,
+      "is_key_pair": true
+    }
+  ],
+  "method_note": "McNemar's test on paired predictions over the same held-out test set. Exact binomial used when the discordant count is below 25, otherwise chi-square with continuity correction. Confidence intervals are paired bootstrap intervals on the accuracy DIFFERENCE, not marginal intervals on each format."
+}
