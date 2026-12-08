@@ -1,4 +1,5 @@
 # Execution path and calibration dependence in post-training quantization of emotion-recognition models
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24979674.svg)](https://doi.org/10.5281/zenodo.24979674)
 
 Code, result files and figures for the paper *"Execution Path and Calibration Dependence in
 Post-Training Quantization of Deep Emotion Recognition Models for Edge Deployment"*.
@@ -120,3 +121,8 @@ Setup and run order: `docs/raspberry_pi.md`.
   leakage; the notebooks in `training/` describe each fix.
 - The git commit hashes recorded inside the result files refer to the original working
   repository, not to this one.
+## Citation
+
+If you use this code or these results, please cite:
+
+J. Sensua, "Execution Path and Calibration Dependence in Post-Training Quantization of Deep Emotion Recognition Models for Edge Deployment: code and results," v1.0.0, Zenodo, 2026. doi: [10.5281/zenodo.24979674](https://doi.org/10.5281/zenodo.24979674)
