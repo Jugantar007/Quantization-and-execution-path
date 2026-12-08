@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use this code or these results, please cite it using the metadata below."
+type: software
+title: "Execution Path and Calibration Dependence in Post-Training Quantization of Deep Emotion Recognition Models for Edge Deployment: code and results"
+abstract: >-
+  Code, result files and figures for a study of post-training quantization of two
+  emotion-recognition models (a facial EfficientNet-B0 and a speech CNN on mel
+  spectrograms) into FP16, dynamic-range and full-INT8 TFLite builds. The study
+  compares the reference-kernel and XNNPACK execution paths, measures calibration
+  sensitivity across sample sizes, class distributions and 10 random seeds, covers
+  per-layer error attribution, selective quantization and quantization-aware training,
+  and reports on-device latency, memory, throughput and thermal behaviour on a
+  Raspberry Pi 4.
+authors:
+  - given-names: Jugantar
+    family-names: Sensua
+    email: dr.jetronics@gmail.com
+    affiliation: "Acharya Narendra Dev College, University of Delhi"
+    # orcid: "https://orcid.org/0000-0000-0000-0000"
+repository-code: "https://github.com/Jugantar007/Quantization-and-execution-path"
+license: MIT
+version: 1.0.0
+date-released: "2026-12-07"
+keywords:
+  - post-training quantization
+  - quantization-aware training
+  - TensorFlow Lite
+  - LiteRT
+  - XNNPACK
+  - INT8
+  - edge AI
+  - Raspberry Pi
+  - emotion recognition
+  - speech emotion recognition
+  - facial expression recognition
